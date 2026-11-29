@@ -1,14 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Living ASCII Portrait</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <title>Living ASCII Studio</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <canvas id="wallpaper" aria-label="Living ASCII Portrait Wallpaper"></canvas>
-  <script src="portrait-data.js"></script>
-  <script src="wallpaper.js"></script>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">✳</span> ASCII<span>STUDIO</span></a>
+      <div class="top-actions">
+        <span class="status-dot"></span><span class="status-label">LOCAL PROCESSING</span>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="panel">
+        <div class="eyebrow">LIVING IMAGE TO ASCII</div>
+        <h1>Make any image<br><em>come alive.</em></h1>
+        <p class="intro">Upload any image to render a living ASCII artwork with drop-in materialization, spring-damper cursor ripples, ambient wave motion, and highlight bloom.</p>
+
+        <label class="upload" id="dropZone" for="imageInput">
+          <input id="imageInput" class="sr-only" type="file" accept="image/*">
+          <span class="upload-icon">＋</span>
+          <strong>Upload an image</strong>
+          <small>Drag &amp; drop or click to browse</small>
+          <small class="formats">JPG · PNG · WEBP · GIF (first frame)</small>
+        </label>
+
+        <div class="control-heading"><span>01</span> APPEARANCE</div>
+        <label class="field-label" for="density">Character density <output id="densityValue">Medium</output></label>
+        <input id="density" type="range" min="1" max="3" value="2" step="1">
+
+        <label class="field-label" for="palette">Character set</label>
+        <select id="palette">
+          <option value=" .:-=+*#%@">Classic · .:-=+*#%@</option>
+          <option value=" .,:;-~=+*!?#%@08&amp;$">Living Rich · .,:;-~=+*!?#%@08&amp;$</option>
+          <option value="  .,:;!|/\\()[]{}&lt;&gt;+*#%@">Detailed</option>
+          <option value=" ░▒▓█">Blocks</option>
+          <option value=" 01">Binary</option>
+          <option value=" .oO0@">Soft dots</option>
+        </select>
+
+        <label class="field-label" for="colorMode">Artwork color</label>
+        <select id="colorMode">
+          <option value="silver">Silver monochrome</option>
+          <option value="original">Original image colors</option>
+          <option value="warm">Warm gold</option>
+          <option value="green">Matrix green</option>
+        </select>
+
+        <label class="toggle-row">
+          <span>Highlight bloom</span>
+          <input id="bloom" type="checkbox" checked>
+          <i></i>
+        </label>
+
+        <div class="control-heading"><span>02</span> MOTION &amp; INTERACTION</div>
+        <label class="toggle-row">
+          <span>Drop-in reveal</span>
+          <input id="animate" type="checkbox" checked>
+          <i></i>
+        </label>
+        <label class="toggle-row">
+          <span>Ambient wave &amp; shimmer</span>
+          <input id="ambientMotion" type="checkbox" checked>
+          <i></i>
+        </label>
+        <label class="toggle-row">
+          <span>Cursor ripples &amp; wake</span>
+          <input id="interaction" type="checkbox" checked>
+          <i></i>
+        </label>
+
+        <label class="field-label" for="motion">Motion intensity <output id="motionValue">50%</output></label>
+        <input id="motion" type="range" min="0" max="100" value="50">
+
+        <div class="button-row">
+          <button id="replayBtn" class="secondary" type="button">Replay</button>
+          <button id="resetBtn" class="secondary" type="button">Reset</button>
+          <button id="downloadBtn" class="primary" type="button">Export PNG ↗</button>
+        </div>
+        <p class="privacy">Everything runs locally in your browser. Click or glide across the artwork to trigger ASCII ripples.</p>
+      </aside>
+
+      <section class="preview">
+        <div class="preview-head">
+          <div><span class="live-dot"></span> LIVE PREVIEW</div>
+          <span id="imageName">NO IMAGE SELECTED</span>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="artCanvas" aria-label="Interactive ASCII Artwork Canvas"></canvas>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-symbol">✳</div>
+            <strong>Your canvas is waiting</strong>
+            <span>Upload any image or try the built-in sample artwork</span>
+            <button id="sampleBtn" class="sample-btn" type="button">Load Sample Artwork</button>
+          </div>
+        </div>
+        <div class="preview-foot">
+          <span>INTERACTIVE LIVING ASCII</span>
+          <span id="dimensions">READY WHEN YOU ARE</span>
+        </div>
+      </section>
+    </section>
+
+    <footer>LIVING ASCII STUDIO <span>·</span> CLIENT-SIDE INTERACTIVE RENDERER</footer>
+  </main>
+  <script src="app.js"></script>
 </body>
 </html>
